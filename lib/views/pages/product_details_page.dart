@@ -200,13 +200,17 @@ class ProductDetailsPage extends StatelessWidget {
                                   if (state is ProductAddingToCart) {
                                     return ElevatedButton(
                                       onPressed: null,
-                                      style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, foregroundColor: AppColors.white, fixedSize: const Size(190, 60)),
+                                      style: ElevatedButton.styleFrom(
+                                        fixedSize: const Size(190, 60),
+                                      ),
                                       child: const CircularProgressIndicator.adaptive(),
                                     );
                                   } else if (state is ProductAddedToCart) {
                                     return ElevatedButton(
                                       onPressed: null,
-                                      style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, foregroundColor: AppColors.white, fixedSize: const Size(190, 60)),
+                                      style: ElevatedButton.styleFrom(
+                                        fixedSize: const Size(190, 60),
+                                      ),
                                       child: const Text('Added To Cart'),
                                     );
                                   }

@@ -64,11 +64,15 @@ class CartItemWidget extends StatelessWidget {
                   children: [
                     BlocBuilder<CartCubit, CartState>(
                       bloc: cubit,
-                      buildWhen: (previous, current) => current is QuantityCounterLoaded || current is CartLoaded,
+                      buildWhen: (previous, current) => (current is QuantityCounterLoaded && current.cartItemId == cartItem.id) || current is CartLoaded,
                       builder: (context, counterState) {
                         final currentValue = (counterState is QuantityCounterLoaded) ? counterState.value : cartItem.quantity;
 
-                        return CounterWidget(value: currentValue, onDecrement: () => cubit.decrementCounter(cartItem.product.id), onIncrement: () => cubit.incrementCounter(cartItem.product.id));
+                        return CounterWidget(
+                          value: currentValue,
+                          onDecrement: () => cubit.decrementCounter(cartItem.id),
+                          onIncrement: () => cubit.incrementCounter(cartItem.id),
+                        );
                       },
                     ),
                     Text(

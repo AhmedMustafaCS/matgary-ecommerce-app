@@ -15,6 +15,7 @@ class CartPage extends StatelessWidget {
         backgroundColor: AppColors.white,
       ),
       body: BlocBuilder<CartCubit, CartState>(
+        buildWhen: (previous, current) => current is CartLoaded || current is CartLoading || current is CartError,
         bloc: BlocProvider.of<CartCubit>(context),
         builder: (context, state) {
           if (state is CartLoading) {
@@ -40,10 +41,14 @@ class CartPage extends StatelessWidget {
                       return CartItemWidget(cartItem: cartItem);
                     },
                     separatorBuilder: (context, index) {
-                      return  Divider(color: AppColors.grey200,);
+                      return Divider(
+                        color: AppColors.grey200,
+                      );
                     },
                   ),
-                  Divider(color: AppColors.grey200,),
+                  Divider(
+                    color: AppColors.grey200,
+                  ),
                 ],
               ),
             );

@@ -5,20 +5,29 @@ part 'cart_state.dart';
 
 class CartCubit extends Cubit<CartState> {
   CartCubit() : super(CartInitial());
-  int quantity = 1;
-
   void getCartItems() {
     emit(CartLoading());
     emit(CartLoaded(cartItems: dummyCart));
   }
 
-  void incrementCounter(String productId) {
-    quantity++;
-    emit(QuantityCounterLoaded(value: quantity));
+  void incrementCounter(String cartItemId) {
+    final index = dummyCart.indexWhere((item) => item.id == cartItemId);
+    if (index == -1) return;
+    final updatedItem = dummyCart[index].copyWith(quantity: dummyCart[index].quantity + 1);
+    dummyCart[index] = updatedItem;
+    emit(
+      QuantityCounterLoaded(value: updatedItem.quantity, cartItemId: cartItemId),
+    );
   }
 
-  void decrementCounter(String productId) {
-    quantity--;
-    emit(QuantityCounterLoaded(value: quantity));
+  void decrementCounter(String cartItemId) {
+    final index = dummyCart.indexWhere((item) => item.id == cartItemId);
+    if (index == -1) return;
+    if (dummyCart[index].quantity <= 1) return;
+    final updatedItem = dummyCart[index].copyWith(quantity: dummyCart[index].quantity - 1);
+    dummyCart[index] = updatedItem;
+    emit(
+      QuantityCounterLoaded(value: updatedItem.quantity, cartItemId: cartItemId),
+    );
   }
 }

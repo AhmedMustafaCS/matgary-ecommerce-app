@@ -28,15 +28,17 @@ class ProductDetailsCubit extends Cubit<ProductDetailsState> {
   void addToCart(String productId) {
     emit(ProductAddingToCart());
     final cartItem = AddToCartModel(
-      id:DateTime.now().toIso8601String(),
-      product:  dummyProducts.firstWhere((item) => item.id == productId),
+      id: DateTime.now().toIso8601String(),
+      product: dummyProducts.firstWhere((item) => item.id == productId),
       size: selectedSize!,
       quantity: quantity,
     );
     dummyCart.add(cartItem);
 
     Future.delayed(const Duration(seconds: 1), () {
-      emit(ProductAddedToCart(productId: productId),);
+      emit(
+        ProductAddedToCart(productId: productId),
+      );
     });
   }
 
@@ -46,6 +48,7 @@ class ProductDetailsCubit extends Cubit<ProductDetailsState> {
   }
 
   void decrementCounter(String productId) {
+    if (quantity <= 1) return;
     quantity--;
     emit(QuantityCounterLoaded(value: quantity));
   }

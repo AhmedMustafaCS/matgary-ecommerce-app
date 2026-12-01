@@ -20,5 +20,6 @@ final class CartError extends CartState {
 
 final class QuantityCounterLoaded extends CartState {
   final int value;
-  QuantityCounterLoaded({required this.value});
+  final String cartItemId;
+  QuantityCounterLoaded({required this.value,required this.cartItemId});
 }
