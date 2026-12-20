@@ -1,11 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:matgary/utils/app_assets.dart';
 import 'package:matgary/utils/app_colors.dart';
-import 'package:matgary/view_models/cart_cubit/cart_cubit.dart';
-import 'package:matgary/view_models/home_cubit/home_cubit.dart';
 import 'package:matgary/views/pages/cart_page.dart';
 import 'package:matgary/views/pages/favorites_page.dart';
 import 'package:matgary/views/pages/home_page.dart';
@@ -63,23 +60,24 @@ class _CustomBottomNavbarState extends State<CustomBottomNavbar> {
           ],
         ),
         actions: [
-          if(currentIndex ==0)...[
-             IconButton(
-            onPressed: () {},
-            icon: const Icon(Iconsax.search_normal_1_copy),
-          ),
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Iconsax.notification_copy),
-          ),
-          ]
-          else if (currentIndex==1)
-          IconButton(onPressed: (){}, icon: const Icon(Iconsax.shopping_bag))
-         
+          if (currentIndex == 0) ...[
+            IconButton(
+              onPressed: () {},
+              icon: const Icon(Iconsax.search_normal_1_copy),
+            ),
+            IconButton(
+              onPressed: () {},
+              icon: const Icon(Iconsax.notification_copy),
+            ),
+          ] else if (currentIndex == 1)
+            IconButton(
+              onPressed: () {},
+              icon: const Icon(Iconsax.shopping_bag),
+            ),
         ],
       ),
       body: PersistentTabView(
-        stateManagement: false,
+        stateManagement: true,
         controller: _controller,
         onTabChanged: (index) {
           setState(() {
@@ -88,14 +86,7 @@ class _CustomBottomNavbarState extends State<CustomBottomNavbar> {
         },
         tabs: [
           PersistentTabConfig(
-            screen: BlocProvider(
-              create: (context) {
-                final cubit = HomeCubit();
-                cubit.getHomeData();
-                return cubit;
-              },
-              child: const HomePage(),
-            ),
+            screen: const HomePage(),
             item: ItemConfig(
               activeForegroundColor: AppColors.primary,
               inactiveIcon: const Icon(Iconsax.home_copy),
@@ -106,14 +97,7 @@ class _CustomBottomNavbarState extends State<CustomBottomNavbar> {
             ),
           ),
           PersistentTabConfig(
-            screen: BlocProvider(
-              create: (context) {
-                final cubit = CartCubit();
-                cubit.getCartItems();
-                return cubit;
-              },
-              child: const CartPage(),
-            ),
+            screen: const CartPage(),
             item: ItemConfig(
               activeForegroundColor: AppColors.primary,
               inactiveIcon: const Icon(Iconsax.shopping_cart_copy),

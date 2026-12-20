@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:matgary/models/product_item_model.dart';
 import 'package:matgary/utils/app_colors.dart';
+import 'package:matgary/view_models/cart_cubit/cart_cubit.dart' show CartCubit;
 import 'package:matgary/view_models/product_details_cubit/product_details_cubit.dart';
 import 'package:matgary/views/widgets/counter_widget.dart';
 
@@ -193,8 +194,14 @@ class ProductDetailsPage extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              BlocBuilder<ProductDetailsCubit, ProductDetailsState>(
+                              BlocConsumer<ProductDetailsCubit, ProductDetailsState>(
                                 bloc: cubit,
+                                listenWhen: (previous, current) => current is ProductAddedToCart,
+                                listener: (context, state) {
+                                  if (state is ProductAddedToCart) {
+                                    context.read<CartCubit>().getCartItems();
+                                  }
+                                },
                                 buildWhen: (previous, current) => current is ProductAddedToCart || current is ProductAddingToCart,
                                 builder: (context, state) {
                                   if (state is ProductAddingToCart) {
